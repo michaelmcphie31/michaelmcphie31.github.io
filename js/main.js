@@ -82,11 +82,11 @@ const schedulerLink = document.querySelector("[data-scheduler-link]");
 const coachingApplication = document.querySelector("[data-coaching-application]");
 const serviceTriggers = document.querySelectorAll("[data-book-service]");
 const serviceChoiceButtons = document.querySelectorAll("[data-service-choice]");
-const handsOnSummary = "Monday–Friday, 3–6 PM; Saturday, 8 AM–noon; Sunday, 1–5 PM Central Time. Book 48 hours to 60 days ahead.";
+const handsOnSummary = bookingModel.availability.summary;
 const serviceConfigs = {
   "1:1 Coaching": {
     heading: "Book a free coaching call.",
-    summary: "Monday–Friday, 7 AM–7 PM; Saturday, 1–5 PM Central Time. Book 48 hours to 60 days ahead.",
+    summary: handsOnSummary,
   },
   "In-Person Training": {
     heading: "Book your in-person training.",
