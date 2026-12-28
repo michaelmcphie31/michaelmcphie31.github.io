@@ -1,7 +1,7 @@
 /* Accessible specials dialog. No tracking, purchases, or scheduler mutations. */
 (() => {
   "use strict";
-  const data = window.BOWPromotions;
+  let data = window.BOWPromotions;
   if (!data) return;
   const make = (tag, className, text) => {
     const node = document.createElement(tag);
@@ -31,15 +31,20 @@
     wrap.append(grid);
     return wrap;
   }
-  document.querySelectorAll("[data-offers-page]").forEach((host) => {
+  function renderOfferPages() {
+    document.querySelectorAll("[data-first-client-offer]").forEach((node) => { node.textContent = data.firstClientBanner; });
+    document.querySelectorAll("[data-offers-page]").forEach((host) => {
     data.groups.forEach((group) => {
       const section = host.querySelector("#" + group.id) || make("section", "offers-page-group");
       section.id = group.id;
       section.replaceChildren(make("h2", "", group.label), offersGroup(group));
       host.append(section);
     });
-    host.append(make("p", "offer-redemption", data.redemption), make("p", "offer-terms", data.terms));
-  });
+      host.querySelectorAll(":scope > .offer-redemption, :scope > .offer-terms").forEach((node) => node.remove());
+      host.append(make("p", "offer-redemption", data.redemption), make("p", "offer-terms", data.terms));
+    });
+  }
+  renderOfferPages();
   // Offer cards add height above the bundle section. Resolve incoming deep links
   // after that layout exists, so a homepage bundle link lands on the actual packs.
   if (document.querySelector("[data-offers-page]") && window.location.hash) {
@@ -103,14 +108,36 @@
     tabs.append(button); content.append(panel);
   });
   const bottom = make("div", "promotions-bottom");
-  bottom.append(make("p", "offer-redemption", data.redemption), make("p", "offer-terms", data.terms));
+  const redemption = make("p", "offer-redemption", data.redemption);
+  const terms = make("p", "offer-terms", data.terms);
+  bottom.append(redemption, terms);
   const all = make("a", "text-link", "View all specials on one page →");
   all.href = "promotions.html";
   bottom.append(all);
   dialog.append(top, tabs, content, bottom);
   document.body.append(dialog);
   choose(0);
-  const storageKey = "bow-specials-seen-" + data.version;
+  let storageKey = "bow-specials-seen-" + data.version;
+  // Update an open page across the Eastern-time launch/cutoff without reloading
+  // or discarding a customer's review draft or selected booking/bundle choices.
+  function refreshOffers() {
+    if (typeof window.BOWPromotions.at !== "function") return;
+    const current = window.BOWPromotions.at(new Date());
+    if (current.version === data.version) return;
+    data = current;
+    renderOfferPages();
+    const restoreDialogFocus = dialog.open && dialog.contains(document.activeElement);
+    data.groups.forEach((group, index) => {
+      panels[index].replaceChildren(...offersGroup(group).childNodes);
+    });
+    redemption.textContent = data.redemption;
+    terms.textContent = data.terms;
+    storageKey = "bow-specials-seen-" + data.version;
+    if (restoreDialogFocus) close.focus({ preventScroll: true });
+  }
+  window.setInterval(refreshOffers, 60000);
+  window.addEventListener("focus", refreshOffers);
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) refreshOffers(); });
   let opener = null;
   const remember = () => { try { window.sessionStorage.setItem(storageKey, "1"); } catch { /* Dialog still works when storage is blocked. */ } };
   function open(event) {
