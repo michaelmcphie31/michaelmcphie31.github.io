@@ -1,4 +1,16 @@
-# Promotions and the Refresh 4 interface
+# Promotions maintenance
+
+## Refresh 5 approved terms and native activation
+
+The owner approved the Boston menu and coordinated publication on December 27 with Swedish 60/$100 and training $50 per 30 minutes. In-person sessions start January 4, 2027 in Saugus; Acuity and the connected primary Google Calendar use America/New_York. Native prices, private locations, both availability groups and the replacement package catalog were saved and verified. The native cart was emptied after the $517.50 mixed-pack quantity check; no payment or booking was submitted.
+
+The $1/min first-client massage offer is a **booking deadline** through January 27, 2027, 11:59 PM Eastern, including chair. Sessions may occur later within the booking horizon. From January 28, new first-client table-massage bookings receive $20 off; chair uses standard rates. `promotions-data.js` resolves the phase in Eastern Time; `promotions.js` refreshes page/dialog/banner on focus, visibility and a one-minute check. This does not enforce discounts in Acuity. Verify eligibility and arrange the proper single-use appointment coupon; do not apply a launch discount again to a pack.
+
+Review credit: $15 for an honest review, any rating. Referral credit: $25 for each new referred massage client after their first paid completed session, one credit per session. These are Coach-administered credits. Current HTML, offer cards and new review disclosure match. Old disclosures retain their actual 30-minute offer; honor previously earned rewards. Existing coaching terms are unchanged.
+
+Bundles stay 25% off and 180 days. Six new table-massage products replace the previous public choices; old products are unavailable for purchase while their existing codes remain valid. The two chair products are unchanged. Native IDs are recorded in `js/massage-bundles.js`. Older release details below describe the earlier setup and are not the current offer policy.
+
+## Refresh 4 background
 
 The website is static HTML/CSS/JavaScript. The first-time/bonus/referral/coaching marketing offers do not automatically change appointment prices, lengths, Stripe settings, or customer balances. The owner subsequently chose fixed three-session Acuity packages for bundle sales; these are now public after the owner completed Standard and approved catalog activation. Acuity tracks prepaid credits natively.
 
@@ -6,7 +18,7 @@ The website is static HTML/CSS/JavaScript. The first-time/bonus/referral/coachin
 
 1. Open `js/promotions-data.js` in a development branch. Each offer has a stable ID, category, headline/value, description, details, and an action.
 2. Edit the text inside quotes. Keep commas, brackets, IDs, and link paths intact. The dialog and full Specials page read the same offer data.
-3. Preserve the approved rules: one promotion per purchase/session; no stacking; 30-minute rewards are table massage only and arranged before booking; later massage referral tiers replace earlier unredeemed rewards; third and later qualifying referrals earn 50% off one next service. Coaching referrals qualify when the new client is under contract, regardless of payment.
+3. Preserve the current rules: one promotion per purchase/session; no stacking; $15 honest-review credit regardless of rating; $25 massage-referral credit after the new client's first paid completed session, one credit per redemption/session. Honor earlier earned rewards, arranging any previously earned bonus time before booking. Coaching referrals qualify when the new client is under contract, regardless of payment.
 4. No expiration, coaching base price, or new service/duration should be added without owner approval. The standard service catalog remains `js/booking-model.js`; keep it aligned with Acuity separately.
 5. If a review incentive changes, also review `js/review-incentive.js` and the disclosures in the homepage/About review forms. Preserve disclosure text for already-saved reviews. New form text has a 1,800-character allowance; the stored record retains capacity for a clearly labeled business disclosure within the existing 2,000-character backend limit.
 6. Preview and test before publishing. Use the owner-approved publishing process; uploading to the GitHub Pages branch can make a change live.
